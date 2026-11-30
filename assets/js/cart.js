@@ -11,6 +11,9 @@ const priceHtml = (product) =>
   product.regularPrice
     ? `<s class="price-was"><span class="sr-only">Was </span>${formatPrice(product.regularPrice)}</s><span class="sr-only">, now</span> ${formatPrice(product.price)}`
     : formatPrice(product.price);
+// The "−20%" tag shown next to a sale price (empty when the product is not on sale).
+const saleTagHtml = (product) =>
+  product.salePercent ? `<span class="price-off"><span class="sr-only">, </span>−${product.salePercent}%<span class="sr-only"> off</span></span>` : "";
 // What the shopper chose, as shown in the cart and on the order: "White Musk, 250 ml".
 const variantLabel = (product) => (product.scent ? `${product.scent}, ${product.size}` : product.size);
 

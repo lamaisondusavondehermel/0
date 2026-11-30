@@ -171,11 +171,34 @@ const Site = (() => {
   }
 
   /* ---- Values that come from products.js ---- */
+  // The sale's discounts as words: "20–35%" (Arabic "من 20% إلى 35%"), or "20%" when all are the same.
+  function saleRange(lang) {
+    if (!SALE.active) return "";
+    if (SALE.minPercent === SALE.maxPercent) return SALE.maxPercent + "%";
+    return lang === "ar" ? `من ${SALE.minPercent}% إلى ${SALE.maxPercent}%` : `${SALE.minPercent}–${SALE.maxPercent}%`;
+  }
+
   function bindData(scope = document) {
     scope.querySelectorAll("[data-price-of]").forEach((el) => {
       const product = Cart.product(el.dataset.priceOf);
-      if (product) el.innerHTML = priceHtml(product);
+      if (product) el.innerHTML = priceHtml(product) + saleTagHtml(product);
     });
+    // Sale wording on the homepage (sticker, holiday box), from SALE in products.js.
+    if (SALE.active) {
+      const saleText = {
+        "up-to": SALE.minPercent === SALE.maxPercent ? "" : "up to",
+        "max-badge": `−${SALE.maxPercent}%`,
+        "until-short-en": `until ${SALE.untilShort}`,
+        "until-short-ar-full": `حتى ${SALE.untilShortAr}`,
+        "offer": `Sale: ${saleRange()} off`,
+        "until-en": `until ${SALE.until}`,
+        "offer-ar": `تخفيضات ${saleRange("ar")} حتى ${SALE.untilAr}`,
+      };
+      scope.querySelectorAll("[data-sale-text]").forEach((el) => {
+        const value = saleText[el.dataset.saleText];
+        if (value !== undefined) el.textContent = value;
+      });
+    }
     scope.querySelectorAll("[data-size-of]").forEach((el) => {
       const product = Cart.product(el.dataset.sizeOf);
       if (product) el.textContent = product.size;
@@ -200,7 +223,7 @@ const Site = (() => {
     card.innerHTML = `
       <div class="card__media"><img src="${imageUrl(product)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async"></div>
       ${category ? `<span class="card__tag">${escapeHtml(category.label)}</span>` : ""}
-      ${product.regularPrice ? `<span class="card__sale">−${SALE.percent}%</span>` : ""}
+      ${product.salePercent ? `<span class="card__sale">−${product.salePercent}%</span>` : ""}
       <div class="card__body">
         <h3 class="card__title"><a class="card__link" href="${productUrl(product)}">${escapeHtml(product.name)}</a></h3>
         <p class="card__ar" lang="ar" dir="rtl">${escapeHtml(product.nameAr)}</p>
@@ -256,15 +279,15 @@ const Site = (() => {
     if (stage) stage.style.viewTransitionName = "";
   });
 
-  /* ---- Holiday sale bar on every page, and content shown only during a sale ---- */
+  /* ---- Sale bar on every page, and content shown only during a sale ---- */
   if (SALE.active) {
     const shopHref = document.getElementById("shop") ? "#shop" : url("index.html#shop");
     const saleBar = document.createElement("div");
     saleBar.className = "sale-bar";
     saleBar.innerHTML = `
       <div class="container sale-bar__inner">
-        <p><strong>${SALE.percent}% off everything</strong> until ${escapeHtml(SALE.until)}</p>
-        <p lang="ar" dir="rtl">خصم ${SALE.percent}% على جميع المنتجات حتى ${escapeHtml(SALE.untilAr)}</p>
+        <p><strong>Sale: ${saleRange()} off</strong> until ${escapeHtml(SALE.until)}</p>
+        <p lang="ar" dir="rtl">تخفيضات ${saleRange("ar")} حتى ${escapeHtml(SALE.untilAr)}</p>
         <a class="sale-bar__link" href="${shopHref}">Shop the sale</a>
       </div>`;
     document.body.insertBefore(saleBar, header || document.body.firstChild);

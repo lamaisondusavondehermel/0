@@ -409,21 +409,75 @@ const PRODUCTS = [
   },
 ];
 
-/* Holiday sale: every price above is reduced by `percent` until `ends`
-   (Lebanon time), then the normal prices come back on their own. While
-   it runs, each product keeps its normal price in `regularPrice`, which
-   the site shows crossed out. To end the sale early, set percent to 0. */
-const SALE = {
-  percent: 0, // sale ended early on 15 Nov 2026; set back to 25 to bring it back
-  ends: "2027-01-02T00:00:00+02:00", // the end of 1 January
-  until: "1 January",
-  untilAr: "1 كانون الثاني",
-};
-SALE.active = SALE.percent > 0 && Date.now() < Date.parse(SALE.ends);
+/* Sale: each product listed in `discounts` is reduced by its own
+   percentage until `ends` (Lebanon time), then the normal prices come
+   back on their own. The prices above stay the normal prices: don't
+   change them for the sale. While it runs, the site shows the normal
+   price crossed out, the sale price and the "−20%" badge.
 
-if (SALE.active) {
+   To change a discount ...... change its number below.
+   To leave a product out .... delete its line (it goes back to full price).
+   Other sizes and scents (e.g. the 500 ml shampoo, the lotion scents)
+   follow their main product automatically.
+   To end the sale early ..... empty the list:  discounts: {},
+   The sale banner, the homepage sticker and the order message show the
+   lowest and highest discount and the `until` date by themselves. */
+const SALE = {
+  ends: "2026-12-15T00:00:00+02:00", // the end of 14 December
+  until: "14 December",
+  untilAr: "14 كانون الأول",
+  untilShort: "14 Dec",
+  untilShortAr: "14/12",
+  discounts: {
+    // 20% off
+    "rosemary-shampoo": 20,
+    "tea-tree-shampoo": 20,
+    "lavender-oat-soap": 20,
+    "honey-frankincense-soap": 20,
+    "charcoal-detox-soap": 20,
+    "hair-minimizing-soap": 20,
+    "liquid-soap": 20,
+    "grape-cluster-soap": 20,
+    "honey-frankincense-cream": 20,
+    "hand-cream": 20,
+    "rose-body-oil": 20,
+    "body-butter": 20,
+
+    // 30% off
+    "chamomile-bright-cleanser": 30,
+    "rosy-repair-cleanser": 30,
+    "clear-balance-cleanser": 30,
+    "eclat-face-cream": 30,
+    "eye-repair-gel": 30,
+    "body-lotion": 30,
+    "scalp-hair-serum": 30,
+    "rosemary-hair-oil": 30,
+    "eyebrow-soap": 30,
+    "lip-balm": 30,
+
+    // 35% off
+    "naturguard-kids-set": 35,
+    "nail-oil": 35,
+    "brow-nourishing-serum": 35,
+    "hair-minimizing-cream": 35,
+    "hair-minimizing-oil": 35,
+  },
+};
+
+SALE.active = false;
+if (Date.now() < Date.parse(SALE.ends)) {
+  const found = [];
   PRODUCTS.forEach((product) => {
+    const percent = Number(SALE.discounts[product.id] ?? SALE.discounts[product.sizeOf]) || 0;
+    if (percent <= 0 || percent >= 100) return;
+    product.salePercent = percent;
     product.regularPrice = product.price;
-    product.price = Math.round(product.price * (100 - SALE.percent)) / 100;
+    product.price = Math.round(product.price * (100 - percent)) / 100;
+    found.push(percent);
   });
+  if (found.length) {
+    SALE.active = true;
+    SALE.minPercent = Math.min(...found);
+    SALE.maxPercent = Math.max(...found);
+  }
 }

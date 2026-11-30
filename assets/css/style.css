@@ -1346,6 +1346,22 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
   letter-spacing: 0.04em;
   pointer-events: none;
 }
+.price-off {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.55em;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--xmas-red);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  vertical-align: 0.35em;
+}
+.line__meta .price-off { margin-left: 0.5em; padding: 1px 7px; font-size: 0.7rem; vertical-align: 0.1em; }
 .totals .totals__savings dd { color: var(--xmas-red); }
 
 /* Christmas music button (assets/js/holiday-music.js) */

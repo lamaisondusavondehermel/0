@@ -39,8 +39,8 @@
   const savings = () =>
     Cart.lines().reduce((sum, { product, quantity }) => sum + ((product.regularPrice || product.price) - product.price) * quantity, 0);
   const orderDetails = () => {
-    const lines = Cart.lines().map(({ product, quantity, total }) => `${product.name}, ${variantLabel(product)} (x${quantity}) – ${formatPrice(total)}`);
-    if (savings() > 0) lines.push(`Holiday sale ${SALE.percent}% off – saved ${formatPrice(savings())}`);
+    const lines = Cart.lines().map(({ product, quantity, total }) => `${product.name}, ${variantLabel(product)} (x${quantity}) – ${formatPrice(total)}${product.salePercent ? ` (−${product.salePercent}%)` : ""}`);
+    if (savings() > 0) lines.push(`Sale discount – saved ${formatPrice(savings())}`);
     return lines.join(" | ");
   };
 
@@ -52,7 +52,7 @@
         <a class="line__thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${Site.imageUrl(product)}" alt="" loading="lazy"></a>
         <div class="line__info">
           <a class="line__name" href="${href}">${esc(product.name)}</a>
-          <p class="line__meta">${esc(variantLabel(product))} · ${priceHtml(product)} each</p>
+          <p class="line__meta">${esc(variantLabel(product))} · ${priceHtml(product)} each${saleTagHtml(product)}</p>
           <div class="line__controls">
             <div class="stepper stepper--sm" role="group" aria-label="Quantity of ${esc(product.name)}">
               <button type="button" data-step="-1" aria-label="Decrease quantity" ${quantity <= 1 ? "disabled" : ""}>${Site.icons.minus}</button>

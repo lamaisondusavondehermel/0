@@ -133,7 +133,7 @@
       product = chosen;
       sizeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
       priceEl.dataset.priceOf = product.id;
-      priceEl.innerHTML = priceHtml(product);
+      priceEl.innerHTML = priceHtml(product) + saleTagHtml(product);
       bar.querySelector(".buybar__price").textContent = `${formatPrice(product.price)} · ${variantLabel(product)}`;
     });
   });
