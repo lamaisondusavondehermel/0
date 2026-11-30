@@ -1303,6 +1303,23 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
   .sale-sticker strong { font-size: 1.65rem; }
   .hero__visual::before { width: 110px; top: -24px; }
 }
+/* Phones hide the hero photo; during a sale its sticker still shows, in the hero's top corner */
+@media (max-width: 759px) {
+  .hero__inner { position: relative; }
+  .hero__visual:has(> .sale-sticker:not([hidden])) {
+    display: block;
+    position: absolute;
+    top: 8px; right: var(--gutter);
+    width: 92px; height: 92px;
+  }
+  .hero__visual:has(> .sale-sticker:not([hidden]))::before,
+  .hero__visual:has(> .sale-sticker:not([hidden])) > :not(.sale-sticker) { display: none; }
+  .hero__visual .sale-sticker { top: 0; right: 0; width: 92px; height: 92px; }
+  .hero__visual .sale-sticker strong { font-size: 1.4rem; }
+  .hero__visual .sale-sticker span { font-size: 0.56rem; letter-spacing: 0.06em; }
+  .hero__visual .sale-sticker [lang="ar"] { font-size: 0.8rem; }
+  .hero:has(.sale-sticker:not([hidden])) .hero__copy { padding-right: 100px; }
+}
 
 /* Home: holiday gifts section */
 .holiday { background: var(--pine); color: var(--cream); }
