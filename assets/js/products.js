@@ -420,14 +420,12 @@ const PRODUCTS = [
    Other sizes and scents (e.g. the 500 ml shampoo, the lotion scents)
    follow their main product automatically.
    To end the sale early ..... empty the list:  discounts: {},
-   The sale banner, the homepage sticker and the order message show the
+   The sale banner and the order message show the
    lowest and highest discount and the `until` date by themselves. */
 const SALE = {
   ends: "2026-12-15T00:00:00+02:00", // the end of 14 December
   until: "14 December",
   untilAr: "14 كانون الأول",
-  untilShort: "14 Dec",
-  untilShortAr: "14/12",
   discounts: {
     // 20% off
     "rosemary-shampoo": 20,

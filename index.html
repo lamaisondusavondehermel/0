@@ -32,6 +32,7 @@
   <script src="assets/js/cart.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/routines.js" defer></script>
   <script src="assets/js/reviews.js" defer></script>
   <script src="assets/js/testimonials.js" defer></script>
 </head>
@@ -45,6 +46,7 @@
       <span class="brand__name">La Maison du Savon<small>de Hermel</small></span>
     </a>
     <nav class="site-nav" aria-label="Main">
+      <a href="#routines">Routines</a>
       <a href="#shop">Shop</a>
       <a href="#story">Our story</a>
       <a href="#order">How to order</a>
@@ -65,6 +67,13 @@
     </div>
     <div class="container hero__inner">
       <div class="hero__copy">
+        <!-- TODO [Early January]: Remove Christmas elements (lights, snow, holly) and retire the New Year offer.
+             Delete this link (it points to the #new-year section below). -->
+        <a class="hero__offer" href="#new-year" data-animate style="--i:0">
+          <span class="hero__offer-tag" lang="ar" dir="rtl">عرض راس السنة</span>
+          <span class="hero__offer-text"><span class="hero__offer-long">Body Lotion + Body Butter + free Hand Cream · </span><strong>$27</strong></span>
+          <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
         <p class="eyebrow" data-animate style="--i:0">L’atelier du soin naturel</p>
         <h1 class="hero__title" id="hero-title" data-animate style="--i:1">Natural care, <em>handcrafted</em> in Hermel.</h1>
         <p class="hero__ar" lang="ar" dir="rtl" data-animate style="--i:2">عناية طبيعية مصنوعة يدوياً في الهرمل</p>
@@ -84,8 +93,6 @@
         <div class="hero__arch">
           <img src="assets/images/brand/hero-ingredients.jpg" alt="Natural ingredients on a table: lavender, rosemary, chamomile, rose buds, shea butter and botanical oils" width="1024" height="843" fetchpriority="high">
         </div>
-        <!-- Sale wording is filled in from SALE in assets/js/products.js -->
-        <p class="sale-sticker" data-sale-only hidden><span data-sale-text="up-to">up to</span><strong data-sale-text="max-badge">−35%</strong><span data-sale-text="until-short-en">until 14 Dec</span><span lang="ar" dir="rtl" data-sale-text="until-short-ar-full">حتى 14/12</span></p>
         <div class="hero__badge" aria-hidden="true">
           <svg class="hero__badge-ring" viewBox="0 0 136 136">
             <defs><path id="badge-circle" d="M68,68 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/></defs>
@@ -97,20 +104,76 @@
     </div>
   </section>
 
-  <section class="section section--sand holiday" id="holiday" aria-labelledby="holiday-title">
-    <div class="container story__inner">
-      <div class="story__copy" data-reveal>
-        <p class="eyebrow">Holiday gifts · <span lang="ar" dir="rtl">هدايا الأعياد</span></p>
-        <h2 class="section-title" id="holiday-title">Gifts for Christmas <em>&amp; New Year</em></h2>
-        <p class="story__ar" lang="ar" dir="rtl">بمناسبة عيد الميلاد ورأس السنة، اختاروا من منتجاتنا الطبيعية المصنوعة يدوياً في الهرمل هدية مميزة لمن تحبّون. كل عام وأنتم بخير!</p>
-        <p class="holiday__offer" data-sale-only hidden><strong data-sale-text="offer">Sale: 20–35% off</strong><span data-sale-text="until-en">until 14 December</span><span lang="ar" dir="rtl" data-sale-text="offer-ar">تخفيضات من 20% إلى 35% حتى 14 كانون الأول</span></p>
-        <div class="holiday__actions">
-          <a class="btn btn--primary" href="#shop">Shop gifts<svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  <!-- TODO [Early January]: Remove Christmas elements (lights, snow, holly) and retire the New Year offer.
+       Retiring the offer = delete this whole section, the .hero__offer link above, CSS section 13
+       in assets/css/style.css and assets/images/brand/new-year-bundle.jpg.
+       New Year offer (from the newyear_gift_story poster). The bundle is ordered on WhatsApp, NOT through
+       the cart (the cart would charge the full $33), so its $27 price is written here only, not in products.js.
+       The WhatsApp message also mentions the $5 delivery: if DELIVERY_FEE changes, update the message too. -->
+  <section class="section ny-offer" id="new-year" aria-labelledby="ny-title">
+    <div class="container">
+      <div class="ny-offer__card">
+        <div class="ny-offer__copy" lang="ar" dir="rtl" data-reveal>
+          <p class="ny-offer__badge">عرض راس السنة</p>
+          <h2 class="ny-offer__title" id="ny-title">لوشن الجسم + زبدة الجسم</h2>
+          <div class="ny-offer__deal">
+            <p class="ny-offer__gift">+ كريم اليدين هدية</p>
+            <p class="ny-offer__price" dir="ltr">$27</p>
+          </div>
+          <p class="ny-offer__was">بدل <s><bdi>$33</bdi></s> • الدفع عند الاستلام</p>
+          <p class="ny-offer__en" lang="en" dir="ltr">New Year offer: Body Lotion + Body Butter, with a Hand Cream as a gift. $27 instead of $33, plus <span data-delivery-fee>$5</span> delivery, cash on delivery.</p>
+
+          <ul class="ny-offer__reviews">
+            <li>
+              <p><a href="products/body-lotion.html">لوشن الجسم:</a> «رائحة جميلة ومنعشة، مرطّب وسريع الفعالية»</p>
+              <span class="ny-offer__stars" role="img" aria-label="5 من 5 نجوم">★★★★★</span>
+            </li>
+            <li>
+              <p><a href="products/body-butter.html">زبدة الجسم:</a> «بتندمج بالجلد دغري، والريحة بتضل 12 ساعة»</p>
+              <span class="ny-offer__stars" role="img" aria-label="5 من 5 نجوم">★★★★★</span>
+            </li>
+            <li>
+              <p><a href="products/hand-cream.html">كريم اليدين:</a> «كتير بيرطّب وبيدوم وقت طويل عالإيد»</p>
+              <span class="ny-offer__stars" role="img" aria-label="5 من 5 نجوم">★★★★★</span>
+            </li>
+          </ul>
+
+          <ul class="ny-offer__notes">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 10h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+              <span>التوصيل غير مشمول ضمن العرض ويُضاف <bdi data-delivery-fee>$5</bdi> للتوصيل • الدفع عند الاستلام</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.6 4.3 6 7.7 6 10.6a6 6 0 0 1-12 0c0-2.9 2.4-6.3 6-10.6Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.8 2.6"/></svg>
+              <span>بتختاري ريحة لوشن الجسم من الروائح المتوفرة معنا عالواتساب، وقت تأكيد الطلب</span>
+            </li>
+          </ul>
+
+          <div class="ny-offer__actions">
+            <!-- The message below says "27$ + 5$ توصيل". If DELIVERY_FEE in assets/js/products.js changes,
+                 update the 5 here by hand (it is the "%2B%205%24" part of the link). Decoded message:
+                 مرحبا، بدي اطلب عرض راس السنة: لوشن الجسم + زبدة الجسم + كريم اليدين هدية، بـ 27$ + 5$ توصيل، الدفع عند الاستلام. بدي اختار ريحة اللوشن معكن. -->
+            <a class="btn btn--primary ny-offer__order" href="https://wa.me/96170514786?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B1%D8%A7%D8%B3%20%D8%A7%D9%84%D8%B3%D9%86%D8%A9%3A%20%D9%84%D9%88%D8%B4%D9%86%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%2B%20%D8%B2%D8%A8%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%2B%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%A7%D9%84%D9%8A%D8%AF%D9%8A%D9%86%20%D9%87%D8%AF%D9%8A%D8%A9%D8%8C%20%D8%A8%D9%80%2027%24%20%2B%205%24%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%D8%8C%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85.%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%B1%D9%8A%D8%AD%D8%A9%20%D8%A7%D9%84%D9%84%D9%88%D8%B4%D9%86%20%D9%85%D8%B9%D9%83%D9%86." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.6 11.6h.01M12 11.6h.01M15.4 11.6h.01"/></svg>اطلبي العرض عالواتساب</a>
+            <a class="btn btn--outline" href="#shop" lang="en" dir="ltr">Browse the collection<svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
+
+        <figure class="ny-offer__media" data-reveal style="--reveal-delay:120ms">
+          <img src="assets/images/brand/new-year-bundle.jpg" alt="New Year gift box: La Maison du Savon Body Butter and Rose Body Lotion in a kraft box, with a Hand Cream tied with a red ribbon as the gift" width="1080" height="960" loading="lazy">
+        </figure>
       </div>
-      <figure class="story__media" data-reveal style="--reveal-delay:120ms">
-        <img src="assets/images/brand/holiday-gift-box.jpg" alt="La Maison du Savon gift box with White Musk body lotion, Tea Tree shampoo, eyebrow soap and red and white soap balls" width="1199" height="1312" loading="lazy">
-      </figure>
+    </div>
+  </section>
+
+  <!-- Care routines are written in assets/js/routines.js (see the guide at the top of that file) -->
+  <section class="section routines" id="routines" aria-labelledby="routines-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Care routines · <span lang="ar" dir="rtl">روتين العناية</span></p>
+        <h2 class="section-title" id="routines-title">Three steps, <em>in the right order</em></h2>
+        <p class="section-lead">Not sure where to start? Each routine pairs products that work together, with how to use each one. Prices are the regular shop prices, and you pay in cash on delivery.</p>
+      </div>
+      <div class="routines__grid" data-routines></div>
     </div>
   </section>
 

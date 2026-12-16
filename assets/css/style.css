@@ -3,7 +3,8 @@
    1. Tokens   2. Base   3. Layout   4. Components
    5. Home     6. Product page       7. Cart & checkout
    8. Footer   9. Phones             10. Motion
-   11. Holiday season (temporary)
+   11. Holiday season (temporary)    12. Customer reviews
+   13. New Year offer (temporary)
    ===================================================================== */
 
 /* ---------- 1. Tokens ---------- */
@@ -722,6 +723,96 @@ p { margin: 0; }
   .hero__badge-logo { width: 60px; height: 60px; }
 }
 
+/* Care routines (filled in by assets/js/routines.js) */
+.routines { padding-block: clamp(32px, 5vw, 64px); }
+.routines__grid { display: grid; gap: 20px; }
+@media (min-width: 1080px) { .routines__grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+/* Narrower screens: a swipeable row (the next routine peeks in) */
+@media (max-width: 1079px) {
+  .routines__grid {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .routines__grid::-webkit-scrollbar { display: none; }
+  .routine { flex: 0 0 min(86%, 360px); scroll-snap-align: start; }
+}
+.routine {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: box-shadow 0.5s var(--ease-out);
+}
+.routine:hover { box-shadow: var(--shadow-md); }
+.routine__for { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive-500); }
+.routine__title { margin-top: 6px; font-size: 1.45rem; }
+.routine__ar { margin-top: 4px; font-size: 1.15rem; line-height: 1.5; color: var(--plum-700); text-align: left; }
+.routine__steps { margin: 18px 0 0; padding: 0; list-style: none; }
+.routine-step { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding-block: 14px; border-top: 1px solid var(--line); }
+.routine-step__media { width: 64px; height: 64px; overflow: hidden; border-radius: 14px; background: var(--tint, var(--bg-alt)); }
+.routine-step__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+.routine-step:hover .routine-step__media img { transform: scale(1.06); }
+.routine-step__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive-700);
+}
+.routine-step__label [lang="ar"] { font-size: 0.98rem; letter-spacing: 0; text-transform: none; }
+.routine-step__num {
+  display: grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--olive-100);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+.routine-step__name { margin-top: 4px; font-family: var(--font-display); font-size: 1.06rem; font-weight: 500; line-height: 1.3; }
+.routine-step__name a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.3s, text-decoration-color 0.3s; }
+.routine-step__name a:hover { color: var(--olive-700); text-decoration-color: currentColor; }
+.routine-step__how { margin-top: 4px; font-size: 0.88rem; line-height: 1.5; color: var(--ink-2); }
+.routine-step__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 0.84rem; color: var(--ink-3); }
+.routine-step__meta span:last-child { font-weight: 600; color: var(--ink); }
+.routine__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.routine__total { display: flex; flex-direction: column; margin-right: auto; line-height: 1.25; }
+.routine__total span { font-size: 0.78rem; color: var(--ink-3); }
+.routine__total strong { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; }
+.routine__add .icon { width: 16px; height: 16px; }
+.routine__add.is-added .icon-plus { display: none; }
+.routine__more {
+  flex-basis: 100%;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color 0.3s;
+}
+.routine__more:hover { color: var(--olive-700); }
+
 /* Shop */
 .shop { padding-top: clamp(20px, 4vw, 56px); }
 .shop__empty { padding: 48px 0; text-align: center; color: var(--ink-2); }
@@ -1185,14 +1276,14 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
 }
 
 /* ---------- 11. Holiday season (Christmas & New Year) ----------
-   Festive look for the season. Once the holidays are over, delete this
-   whole section and the #holiday section in index.html. The sale itself
-   (prices, sale bar, stickers) switches off on its own: see SALE in
-   products.js. */
+   TODO [Early January]: Remove Christmas elements (lights, snow, holly) and retire the New Year offer.
+   Festive look for the season (lights, snow, holly). Once the holidays
+   are over, delete it, but first move the sale styles (.sale-bar and
+   "Sale prices" below) out of this section so future sales still show.
+   A sale switches itself on and off: see SALE in products.js. */
 :root {
   --xmas-red: #A3202F;
   --xmas-red-deep: #7A1621;
-  --pine: #1E3527;
   --gold-soft: #EBCF98;
 }
 
@@ -1225,7 +1316,7 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
   .sale-bar__link { position: absolute; inset: 0; font-size: 0; }
 }
 
-/* String of lights under the header */
+/* TODO [Early January]: remove. String of lights under the header */
 .site-header::after {
   content: "";
   position: absolute;
@@ -1239,8 +1330,8 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
   animation: twinkle 1.8s ease-in-out infinite alternate;
 }
 
-/* Falling snow (decorative layer, never blocks clicks) */
-.hero::after, .holiday::after, .site-footer::after {
+/* TODO [Early January]: remove. Falling snow (decorative layer, never blocks clicks) */
+.hero::after, .site-footer::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1256,16 +1347,14 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
   animation: snow 18s linear infinite;
 }
 .hero::after { --flake: rgba(194, 160, 107, 0.55); }
-.holiday::after, .site-footer::after { --flake: rgba(255, 255, 255, 0.75); }
-.site-footer::after { opacity: 0.35; }
-.holiday { position: relative; overflow: hidden; }
+.site-footer::after { --flake: rgba(255, 255, 255, 0.75); opacity: 0.35; }
 /* keep the snow behind the text */
-.hero__inner, .holiday .story__inner, .site-footer > .container { position: relative; z-index: 3; }
+.hero__inner, .site-footer > .container { position: relative; z-index: 3; }
 
 /* Home: hero */
 .blob--blush { background: radial-gradient(circle, #EDC6C6, transparent 68%); }
 .hero__title em { color: var(--xmas-red); }
-/* holly on top of the arched photo */
+/* TODO [Early January]: remove. Holly on top of the arched photo */
 .hero__visual::before {
   content: "";
   position: absolute;
@@ -1277,73 +1366,7 @@ button.size-chip[aria-pressed="true"] { border-color: var(--ink); background: va
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M58 46C46 28 28 20 4 22c7 5 4 10 10 14-6 3-2 9 4 11-4 4 1 8 7 8 13 1 24-1 33-9Z' fill='%232F5A3A'/%3E%3Cpath d='M62 46c12-18 30-26 54-24-7 5-4 10-10 14 6 3 2 9-4 11 4 4-1 8-7 8-13 1-24-1-33-9Z' fill='%233F7049'/%3E%3Cpath d='M58 46C42 36 26 30 10 29M62 46c16-10 32-16 48-17' stroke='%23224530' stroke-width='1.4' fill='none'/%3E%3Ccircle cx='52' cy='52' r='8' fill='%23A3202F'/%3E%3Ccircle cx='68' cy='52' r='8' fill='%23B8283A'/%3E%3Ccircle cx='60' cy='40' r='8' fill='%238E1B29'/%3E%3Ccircle cx='49' cy='49' r='2' fill='%23fff' fill-opacity='.6'/%3E%3Ccircle cx='65' cy='49' r='2' fill='%23fff' fill-opacity='.6'/%3E%3Ccircle cx='57' cy='37' r='2' fill='%23fff' fill-opacity='.6'/%3E%3C/svg%3E") no-repeat center / contain;
   filter: drop-shadow(0 6px 8px rgba(36, 34, 29, 0.25));
 }
-.sale-sticker {
-  position: absolute;
-  top: 22px; right: -18px;
-  z-index: 3;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  width: 118px; height: 118px;
-  margin: 0;
-  border-radius: 50%;
-  background: var(--xmas-red);
-  color: var(--cream);
-  line-height: 1.15;
-  text-align: center;
-  box-shadow: var(--shadow-md), inset 0 0 0 5px var(--xmas-red), inset 0 0 0 6px rgba(235, 207, 152, 0.7);
-  rotate: -8deg;
-  animation: float 6s ease-in-out infinite;
-}
-.sale-sticker strong { font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; }
-.sale-sticker span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-soft); }
-.sale-sticker [lang="ar"] { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
-@media (max-width: 959px) {
-  .sale-sticker { right: -4px; width: 100px; height: 100px; }
-  .sale-sticker strong { font-size: 1.65rem; }
-  .hero__visual::before { width: 110px; top: -24px; }
-}
-/* Phones hide the hero photo; during a sale its sticker still shows, in the hero's top corner */
-@media (max-width: 759px) {
-  .hero__inner { position: relative; }
-  .hero__visual:has(> .sale-sticker:not([hidden])) {
-    display: block;
-    position: absolute;
-    top: 8px; right: var(--gutter);
-    width: 92px; height: 92px;
-  }
-  .hero__visual:has(> .sale-sticker:not([hidden]))::before,
-  .hero__visual:has(> .sale-sticker:not([hidden])) > :not(.sale-sticker) { display: none; }
-  .hero__visual .sale-sticker { top: 0; right: 0; width: 92px; height: 92px; }
-  .hero__visual .sale-sticker strong { font-size: 1.4rem; }
-  .hero__visual .sale-sticker span { font-size: 0.56rem; letter-spacing: 0.06em; }
-  .hero__visual .sale-sticker [lang="ar"] { font-size: 0.8rem; }
-  .hero:has(.sale-sticker:not([hidden])) .hero__copy { padding-right: 100px; }
-}
-
-/* Home: holiday gifts section */
-.holiday { background: var(--pine); color: var(--cream); }
-.holiday .eyebrow { color: var(--gold-soft); }
-.holiday .section-title { color: var(--cream); }
-.holiday .section-title em { color: var(--gold-soft); }
-.holiday .story__ar { color: #F3DDD0; }
-.holiday .story__media::before { border-color: rgba(235, 207, 152, 0.45); }
-.holiday .btn--primary, .holiday .btn--primary:hover { --btn-bg: var(--xmas-red); }
-@media (min-width: 960px) { .holiday .story__inner { grid-template-columns: 1.1fr 0.9fr; } }
-.holiday .story__media img { aspect-ratio: 1199 / 1312; }
-.holiday__offer {
-  display: grid;
-  gap: 4px;
-  margin-top: 24px;
-  padding: 16px 20px;
-  border: 1px dashed rgba(235, 207, 152, 0.6);
-  border-radius: var(--radius);
-  background: rgba(163, 32, 47, 0.4);
-}
-.holiday__offer strong { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; color: var(--gold-soft); }
-.holiday__offer [lang="ar"] { font-size: 1.2rem; line-height: 1.6; }
-.holiday__actions { margin-top: 32px; }
-.holiday + .shop { padding-top: clamp(64px, 9vw, 120px); }
+@media (max-width: 959px) { .hero__visual::before { width: 110px; top: -24px; } }
 
 /* Sale prices */
 .price-was { margin-right: 0.3em; font-size: 0.82em; font-weight: 400; color: var(--ink-3); text-decoration-color: var(--xmas-red); }
@@ -1470,3 +1493,146 @@ a.review__product:hover { background: var(--olive-700); color: var(--cream); }
   .reviews__dots { display: none; }
 }
 @media (min-width: 1100px) { .reviews--home .reviews__track { columns: 3; } }
+
+/* ---------- 13. New Year offer (temporary) ----------
+   TODO [Early January]: Remove Christmas elements (lights, snow, holly) and retire the New Year offer.
+   The "عرض راس السنة" link in the hero and the #new-year section in
+   index.html. When the offer ends, delete both and this section. */
+.hero__offer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 24px;
+  padding: 5px 16px 5px 5px;
+  border: 1px solid rgba(194, 160, 107, 0.5);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 247, 0.85);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: color 0.3s, box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+.hero__offer:hover { color: var(--ink); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.hero__offer-tag {
+  flex: none;
+  padding: 2px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #CDAE74, #A9884F);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hero__offer strong { font-size: 1rem; color: var(--plum-700); }
+.hero__offer .icon { width: 16px; height: 16px; color: var(--plum-700); transition: transform 0.35s var(--ease-out); }
+.hero__offer:hover .icon-arrow { transform: translateX(3px); }
+
+.ny-offer { padding-block: clamp(20px, 3vw, 40px) clamp(40px, 6vw, 80px); }
+.ny-offer__card {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(22px, 4vw, 52px);
+  border: 1px solid rgba(194, 160, 107, 0.4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #F9F1E6, #F2E6D6);
+  box-shadow: var(--shadow-sm);
+}
+@media (min-width: 960px) {
+  .ny-offer__card { grid-template-columns: 0.95fr 1.05fr; }
+  .ny-offer__media { order: -1; }
+}
+
+.ny-offer__copy { text-align: center; }
+.ny-offer__badge {
+  display: inline-block;
+  padding: 4px 28px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #CDAE74, #A9884F);
+  box-shadow: 0 8px 18px -10px rgba(122, 94, 44, 0.7);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.ny-offer__title {
+  margin-top: 14px;
+  font-family: var(--font-ar);
+  font-size: clamp(2rem, 1.45rem + 2.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.ny-offer__deal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; margin-top: 8px; }
+.ny-offer__gift {
+  padding: 4px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--plum-700);
+  color: var(--cream);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.ny-offer__price {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 2.1rem + 2.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--plum-700);
+}
+.ny-offer__was { margin-top: 6px; font-size: 1.2rem; line-height: 1.6; color: var(--ink-2); }
+.ny-offer__was s { font-family: var(--font-body); font-size: 0.92em; font-weight: 600; color: var(--plum-700); text-decoration-thickness: 2px; }
+.ny-offer__en { margin-top: 4px; font-family: var(--font-body); font-size: 0.88rem; color: var(--ink-3); }
+
+.ny-offer__reviews { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; text-align: right; }
+.ny-offer__reviews li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 9px 20px;
+  border: 1px solid rgba(194, 160, 107, 0.55);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+.ny-offer__reviews p { font-size: 1.1rem; line-height: 1.6; color: var(--ink); }
+.ny-offer__reviews a {
+  font-weight: 700;
+  color: var(--plum-700);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.3s;
+}
+.ny-offer__reviews a:hover { text-decoration-color: currentColor; }
+.ny-offer__stars { flex: none; font-family: var(--font-body); font-size: 0.9rem; letter-spacing: 2px; color: var(--gold); }
+
+/* Delivery and lotion-scent lines */
+.ny-offer__notes { display: grid; gap: 8px; margin: 20px 0 0; padding: 14px 18px; list-style: none; border-radius: var(--radius); background: rgba(255, 252, 247, 0.7); text-align: right; }
+.ny-offer__notes li { display: flex; align-items: flex-start; gap: 10px; font-size: 1.06rem; line-height: 1.6; color: var(--ink-2); }
+.ny-offer__notes .icon { width: 18px; height: 18px; margin-top: 0.3em; color: var(--plum-700); }
+.ny-offer__notes bdi { font-family: var(--font-body); font-size: 0.92em; font-weight: 700; color: var(--ink); }
+
+.ny-offer__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.ny-offer__order { --btn-bg: var(--plum-700); font-size: 1.12rem; font-weight: 700; }
+.ny-offer__order:hover { --btn-bg: #571B28; }
+.ny-offer__actions .btn--outline { font-family: var(--font-body); }
+
+.ny-offer__media { width: 100%; max-width: 540px; margin: 0 auto; }
+.ny-offer__media img { width: 100%; aspect-ratio: 1080 / 960; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+
+@media (max-width: 759px) {
+  .hero__offer { margin-bottom: 14px; font-size: 0.8rem; }
+  .hero__offer-long { display: none; }
+  .ny-offer__card { padding: 22px 16px; }
+  .ny-offer__badge { font-size: 1.15rem; }
+  .ny-offer__gift { font-size: 1.2rem; }
+  .ny-offer__was { font-size: 1.1rem; }
+  .ny-offer__reviews li { flex-direction: column; align-items: flex-start; padding: 10px 16px; border-radius: var(--radius); }
+  .ny-offer__reviews p { font-size: 1.04rem; }
+  .ny-offer__actions .btn { width: 100%; }
+}

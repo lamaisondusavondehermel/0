@@ -183,22 +183,6 @@ const Site = (() => {
       const product = Cart.product(el.dataset.priceOf);
       if (product) el.innerHTML = priceHtml(product) + saleTagHtml(product);
     });
-    // Sale wording on the homepage (sticker, holiday box), from SALE in products.js.
-    if (SALE.active) {
-      const saleText = {
-        "up-to": SALE.minPercent === SALE.maxPercent ? "" : "up to",
-        "max-badge": `−${SALE.maxPercent}%`,
-        "until-short-en": `until ${SALE.untilShort}`,
-        "until-short-ar-full": `حتى ${SALE.untilShortAr}`,
-        "offer": `Sale: ${saleRange()} off`,
-        "until-en": `until ${SALE.until}`,
-        "offer-ar": `تخفيضات ${saleRange("ar")} حتى ${SALE.untilAr}`,
-      };
-      scope.querySelectorAll("[data-sale-text]").forEach((el) => {
-        const value = saleText[el.dataset.saleText];
-        if (value !== undefined) el.textContent = value;
-      });
-    }
     scope.querySelectorAll("[data-size-of]").forEach((el) => {
       const product = Cart.product(el.dataset.sizeOf);
       if (product) el.textContent = product.size;
